@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YOI 64성향 테스트</title>
+  <style>
+    :root {
+      --main: #f4a7b9;
+      --main-dark: #dc6f8f;
+      --bg: #fff7fa;
+      --card: rgba(255, 255, 255, 0.92);
+      --text: #2f2530;
+      --sub: #8a6f79;
+      --line: #f3d8e1;
+      --accent: #c9a7e8;
+      --soft: #fff0f5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans JP", sans-serif;
+      background: #fff7fa;
+      color: var(--text);
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -24px;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(255, 245, 249, 0.62), rgba(255, 245, 249, 0.78)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffdce7'/%3E%3Cstop offset='0.55' stop-color='%23fff3f7'/%3E%3Cstop offset='1' stop-color='%23f8d6e2'/%3E%3C/linearGradient%3E%3ClinearGradient id='river' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23cfefff'/%3E%3Cstop offset='0.5' stop-color='%23f3fbff'/%3E%3Cstop offset='1' stop-color='%23c4dff8'/%3E%3C/linearGradient%3E%3Cfilter id='soft'%3E%3CfeGaussianBlur stdDeviation='2'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='1600' height='1000' fill='url(%23sky)'/%3E%3Cpath d='M-20 665 C250 575 460 605 720 550 C995 492 1200 560 1620 435 L1620 1040 L-20 1040 Z' fill='url(%23river)' opacity='0.75'/%3E%3Cpath d='M-20 742 C350 640 690 705 1010 620 C1240 558 1420 565 1620 500' fill='none' stroke='%23ffffff' stroke-width='18' opacity='0.55'/%3E%3Cpath d='M0 470 C210 350 420 285 640 315 C840 340 980 285 1160 205 C1350 120 1490 110 1600 135 L1600 0 L0 0 Z' fill='%238a6b57' opacity='0.16'/%3E%3Cpath d='M0 455 C240 330 440 285 665 302 C850 315 1000 265 1165 190 C1350 105 1500 95 1600 125' fill='none' stroke='%237b5b48' stroke-width='16' opacity='0.14'/%3E%3Cg opacity='0.92' filter='url(%23soft)'%3E%3Cg fill='%23ffc1d3'%3E%3Ccircle cx='115' cy='392' r='56'/%3E%3Ccircle cx='175' cy='346' r='64'/%3E%3Ccircle cx='245' cy='385' r='58'/%3E%3Ccircle cx='325' cy='328' r='68'/%3E%3Ccircle cx='410' cy='355' r='62'/%3E%3Ccircle cx='515' cy='310' r='72'/%3E%3Ccircle cx='610' cy='335' r='62'/%3E%3Ccircle cx='820' cy='296' r='68'/%3E%3Ccircle cx='930' cy='250' r='78'/%3E%3Ccircle cx='1040' cy='228' r='70'/%3E%3Ccircle cx='1160' cy='180' r='80'/%3E%3Ccircle cx='1290' cy='146' r='70'/%3E%3Ccircle cx='1420' cy='132' r='78'/%3E%3Ccircle cx='1530' cy='160' r='68'/%3E%3C/g%3E%3Cg fill='%23ffe1ea' opacity='0.95'%3E%3Ccircle cx='80' cy='430' r='42'/%3E%3Ccircle cx='220' cy='300' r='46'/%3E%3Ccircle cx='365' cy='400' r='48'/%3E%3Ccircle cx='565' cy='270' r='54'/%3E%3Ccircle cx='880' cy='330' r='46'/%3E%3Ccircle cx='990' cy='190' r='48'/%3E%3Ccircle cx='1235' cy='228' r='50'/%3E%3Ccircle cx='1490' cy='88' r='45'/%3E%3C/g%3E%3C/g%3E%3Cg opacity='0.36'%3E%3Cellipse cx='240' cy='760' rx='60' ry='12' fill='%23ffffff'/%3E%3Cellipse cx='760' cy='690' rx='95' ry='16' fill='%23ffffff'/%3E%3Cellipse cx='1190' cy='620' rx='75' ry='14' fill='%23ffffff'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: blur(9px) saturate(1.08);
+      transform: scale(1.045);
+      opacity: 0.95;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: linear-gradient(180deg, rgba(255, 247, 250, 0.38), rgba(255, 247, 250, 0.72));
+    }
+
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 18px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header { text-align: center; margin-bottom: 28px; }
+
+    .lang-switch {
+      display: inline-flex;
+      gap: 6px;
+      padding: 6px;
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 18px rgba(130, 78, 96, 0.08);
+    }
+
+    .lang-btn {
+      padding: 8px 13px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #8a6f79;
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: none;
+    }
+
+    .lang-btn.active {
+      background: var(--main);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(244, 167, 185, 0.26);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(244, 167, 185, 0.22);
+      color: var(--main-dark);
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 10px;
+      backdrop-filter: blur(4px);
+    }
+
+    h1 { margin: 0; font-size: 34px; letter-spacing: -0.04em; }
+
+    .desc {
+      margin: 10px auto 0;
+      max-width: 700px;
+      color: var(--sub);
+      font-size: 15px;
+      white-space: pre-line;
+    }
+
+    .card, .result, .creator-section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 14px 38px rgba(130, 78, 96, 0.12);
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+
+    .progress-area { padding: 22px 22px 10px; border-bottom: 1px solid var(--line); }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      color: var(--sub);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .progress-bar { width: 100%; height: 10px; background: #f8e6ee; border-radius: 999px; overflow: hidden; }
+    .progress-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--main), var(--accent)); border-radius: 999px; transition: width 0.25s ease; }
+
+    form { padding: 22px; }
+
+    .section-title {
+      margin: 30px 0 14px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--soft);
+      color: #9f4e72;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title:first-child { margin-top: 0; }
+    .question { padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .question:last-child { border-bottom: none; }
+    .q-title { font-weight: 850; margin-bottom: 14px; letter-spacing: -0.02em; font-size: 16px; }
+
+    .choice-scale {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .scale-choice {
+      position: relative;
+      display: block;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .scale-choice input { position: absolute; opacity: 0; pointer-events: none; }
+
+    .scale-box {
+      min-width: 0;
+      min-height: 88px;
+      padding: 12px 10px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.82);
+      transition: 0.18s ease;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .scale-label { font-size: 13px; font-weight: 850; color: #4b3240; line-height: 1.35; }
+    .scale-desc {
+      font-size: 12px;
+      color: var(--sub);
+      line-height: 1.35;
+      word-break: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .scale-choice input:checked + .scale-box {
+      border-color: var(--main);
+      background: #fff5f8;
+      box-shadow: 0 8px 18px rgba(244, 167, 185, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .button-area { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 24px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .primary { background: var(--main); color: white; box-shadow: 0 10px 22px rgba(244, 167, 185, 0.34); }
+    .primary:hover { background: var(--main-dark); transform: translateY(-1px); }
+    .secondary { background: #f8e6ee; color: #6b4052; }
+    .secondary:hover { background: #f3d8e1; }
+
+    .warning {
+      display: none;
+      margin: 18px auto 0;
+      max-width: 560px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #fff1f2;
+      color: #be123c;
+      font-weight: 700;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .result { display: none; margin-top: 24px; padding: 28px; border-radius: 24px; }
+    .result-top { text-align: center; border-bottom: 1px solid var(--line); padding-bottom: 22px; margin-bottom: 22px; }
+    .result-label { color: var(--sub); font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .result-type { font-size: 42px; line-height: 1.1; font-weight: 900; letter-spacing: -0.04em; color: #2f2530; }
+    .result-name { margin-top: 8px; font-size: 22px; font-weight: 900; color: var(--main-dark); }
+    .result-summary { max-width: 700px; margin: 16px auto 0; color: #4b3b45; font-size: 16px; white-space: pre-line; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+    .mini-card { border: 1px solid var(--line); border-radius: 18px; padding: 16px; background: #fffafd; }
+    .mini-card h3 { margin: 0 0 8px; font-size: 17px; }
+    .mini-card p { margin: 0; color: #5d4b55; font-size: 14px; }
+
+    .score-list { margin-top: 20px; }
+    .score-row { margin-bottom: 16px; }
+    .score-head { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 850; color: #7a5b69; margin-bottom: 6px; }
+    .score-bar { position: relative; height: 11px; background: #f8e6ee; border-radius: 999px; overflow: hidden; }
+    .score-midline { position: absolute; left: 50%; top: 0; width: 2px; height: 100%; background: rgba(47, 37, 48, 0.16); z-index: 2; }
+    .score-fill { position: absolute; top: 0; height: 100%; background: linear-gradient(90deg, var(--main), var(--accent)); border-radius: 999px; z-index: 1; }
+
+    .copy-box {
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 16px;
+      background: #fffafd;
+      border: 1px dashed #eeb6c7;
+      color: #6b4052;
+      font-size: 14px;
+      white-space: pre-line;
+    }
+
+    .creator-section {
+      margin-top: 26px;
+      padding: 22px;
+      border-radius: 24px;
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .creator-img-wrap {
+      width: 120px;
+      height: 120px;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid #f3d8e1;
+      background: #fff0f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 22px rgba(244, 167, 185, 0.22);
+    }
+
+    .creator-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center center; display: block; }
+    .creator-placeholder { padding: 12px; color: #dc6f8f; font-size: 13px; font-weight: 800; text-align: center; line-height: 1.35; }
+    .creator-kicker { color: var(--main-dark); font-size: 13px; font-weight: 900; margin-bottom: 4px; }
+    .creator-section h2 { margin: 0 0 8px; font-size: 22px; letter-spacing: -0.03em; }
+    .creator-section p { margin: 0; color: #5d4b55; font-size: 14px; }
+    .creator-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .creator-tag { padding: 5px 10px; border-radius: 999px; background: #fff0f5; color: #9f4e72; font-size: 12px; font-weight: 800; }
+
+    footer { margin-top: 24px; text-align: center; color: var(--sub); font-size: 13px; }
+
+    @media (max-width: 1100px) {
+      .wrap { max-width: 920px; }
+      .choice-scale { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      h1 { font-size: 28px; }
+      .choice-scale { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+      .result-type { font-size: 34px; }
+      form, .result { padding: 18px; }
+      .scale-box { min-height: auto; align-items: flex-start; text-align: left; padding: 14px 16px; }
+      .score-head { font-size: 12px; }
+      .creator-section { grid-template-columns: 1fr; text-align: center; }
+      .creator-img-wrap { margin: 0 auto; }
+      .creator-tags { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="lang-switch" aria-label="language selector">
+        <button type="button" class="lang-btn active" data-lang="ko">한국어</button>
+        <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+      </div>
+      <br />
+      <div class="badge" id="badgeText">무료 · 재미용 · 자기이해 테스트</div>
+      <h1 id="mainTitle">YOI 64성향 테스트</h1>
+      <p class="desc" id="mainDesc"></p>
+    </header>
+
+    <div class="card">
+      <div class="progress-area">
+        <div class="progress-top">
+          <span id="progressText">0 / 24 완료</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <form id="testForm"></form>
+    </div>
+
+    <div class="warning" id="warning"></div>
+
+    <section class="result" id="result">
+      <div class="result-top">
+        <div class="result-label" id="resultLabel">당신의 성향</div>
+        <div class="result-type" id="resultType">ENFJ-OH</div>
+        <div class="result-name" id="resultName">주역</div>
+        <p class="result-summary" id="resultSummary"></p>
+      </div>
+      <div class="grid" id="resultCards"></div>
+      <div class="score-list" id="scoreList"></div>
+      <div class="copy-box" id="copyText"></div>
+      <div class="button-area">
+        <button type="button" class="primary" id="copyBtn">결과 복사하기</button>
+        <button type="button" class="secondary" id="resetBtn">다시 하기</button>
+      </div>
+    </section>
+
+    <section class="creator-section">
+      <div class="creator-img-wrap">
+        <img src="./yoi-image.webp" alt="宵YOI 캐릭터 이미지" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <div class="creator-placeholder" style="display:none;">이미지<br />파일명 확인<br />yoi-image.webp</div>
+      </div>
+      <div>
+        <div class="creator-kicker">Creator</div>
+        <h2>宵YOI</h2>
+        <p id="creatorText"></p>
+        <div class="creator-tags">
+          <span class="creator-tag">宵YOI</span>
+          <span class="creator-tag">@hoYOI_S2</span>
+          <span class="creator-tag" id="creatorTagText">친구 공유용</span>
+        </div>
+      </div>
+    </section>
+
+    <footer id="footerText"></footer>
+  </div>
+
+  <script>
+    const content = {
+      ko: {
+        htmlLang: "ko",
+        title: "YOI 64성향 테스트",
+        badge: "무료 · 재미용 · 자기이해 테스트",
+        desc: `24개의 질문에 5단계로 답하면 기본 16유형과 세부 성향 A/O, H/C가 함께 나옵니다.
+둘 중 하나로 딱 고르기 애매할 때는 가운데나 약간 가까운 쪽을 골라주세요.`,
+        progressDone: "완료",
+        warning: "아직 답하지 않은 문항이 있어요. 모든 질문을 선택해 주세요.",
+        submit: "결과 보기",
+        clear: "선택 초기화",
+        resultLabel: "당신의 성향",
+        copy: "결과 복사하기",
+        copied: "복사 완료!",
+        reset: "다시 하기",
+        copyFail: "복사에 실패했어요. 결과 박스를 직접 드래그해서 복사해 주세요.",
+        creatorText: `@hoYOI_S2
+친구들과 가볍게 즐기려고 만든 무료 64성향 테스트입니다.
+결과는 너무 진지하게 말고 ‘아 ㅋㅋ 나 이거네’ 정도로 즐겨주세요.`,
+        creatorTag: "친구 공유용",
+        footer: "이 테스트는 의학적·심리학적 진단이 아닌 재미용 자기이해 도구입니다.",
+        scale: ["왼쪽에 매우 가까움", "왼쪽에 조금 가까움", "둘 다 비슷함", "오른쪽에 조금 가까움", "오른쪽에 매우 가까움"],
+        middle: "둘 다 어느 정도 해당",
+        strengths: { clear: "뚜렷함", mild: "약간 뚜렷함", balanced: "균형에 가까움" },
+        typeNames: {
+          ISTJ: "관리자", ISFJ: "수호자", INFJ: "조언자", INTJ: "전략가",
+          ISTP: "장인", ISFP: "예술가", INFP: "중재자", INTP: "사색가",
+          ESTP: "행동가", ESFP: "분위기메이커", ENFP: "활동가", ENTP: "발명가",
+          ESTJ: "통솔자", ESFJ: "조력자", ENFJ: "주역", ENTJ: "지휘관"
+        },
+        baseSummaries: {
+          ISTJ: "현실적이고 책임감이 강한 타입입니다. 맡은 일을 안정적으로 끝내고, 신뢰를 쌓는 힘이 큽니다.",
+          ISFJ: "따뜻하고 세심한 보호자 타입입니다. 주변 사람의 필요를 잘 보고 조용히 챙기는 힘이 있습니다.",
+          INFJ: "깊은 통찰과 가치관을 가진 조언자 타입입니다. 사람의 마음과 가능성을 오래 바라보는 힘이 있습니다.",
+          INTJ: "큰 그림과 전략을 세우는 타입입니다. 복잡한 문제를 구조화하고 장기 목표를 향해 나아가는 힘이 있습니다.",
+          ISTP: "상황을 빠르게 파악하고 직접 해결하는 타입입니다. 말보다 행동과 실전 감각이 강합니다.",
+          ISFP: "감성적이고 섬세한 예술가 타입입니다. 자신만의 취향과 아름다움을 조용히 표현하는 힘이 있습니다.",
+          INFP: "이상과 진심을 중요하게 여기는 중재자 타입입니다. 내면의 가치와 감정선을 깊게 느낍니다.",
+          INTP: "논리와 탐구를 즐기는 사색가 타입입니다. 당연한 것도 다시 질문하고 원리를 파고드는 힘이 있습니다.",
+          ESTP: "현장에서 강한 행동가 타입입니다. 빠른 판단과 추진력으로 분위기를 바꾸는 힘이 있습니다.",
+          ESFP: "사람들과 순간을 즐기는 분위기메이커 타입입니다. 밝은 에너지와 생동감으로 주변을 살립니다.",
+          ENFP: "가능성과 영감을 따라 움직이는 활동가 타입입니다. 새로운 연결과 상상력에서 에너지를 얻습니다.",
+          ENTP: "아이디어와 토론을 즐기는 발명가 타입입니다. 기존의 틀을 깨고 새로운 관점을 제시합니다.",
+          ESTJ: "목표와 기준이 분명한 통솔자 타입입니다. 일을 체계적으로 굴리고 결과를 만들어내는 힘이 있습니다.",
+          ESFJ: "관계와 책임을 중요하게 여기는 조력자 타입입니다. 사람들을 챙기고 공동체를 안정시키는 힘이 있습니다.",
+          ENFJ: "사람에게 영감을 주는 주역 타입입니다. 관계 속에서 의미를 찾고, 사람들을 더 나은 방향으로 이끄는 힘이 있습니다.",
+          ENTJ: "비전과 실행력이 강한 지휘관 타입입니다. 목표를 정하고 사람과 자원을 움직여 성과를 만듭니다."
+        },
+        detailInfo: {
+          A: { name: "결단형", text: "확신이 생기면 빠르게 움직이는 편입니다. 실행력이 좋고 결정 후 앞으로 나아가는 힘이 큽니다." },
+          O: { name: "진동형", text: "생각이 깊고 신중한 편입니다. 여러 가능성을 살펴보고 더 나은 선택을 찾으려는 힘이 있습니다." },
+          H: { name: "하모니형", text: "따뜻하고 관계의 분위기를 잘 읽는 편입니다. 사람들을 편하게 만들고 연결하는 힘이 있습니다." },
+          C: { name: "차분형", text: "침착하고 안정적인 편입니다. 감정을 크게 드러내기보다 조용히 중심을 잡는 힘이 있습니다." }
+        },
+        cards: {
+          strongTitle: "강점",
+          strongText: "한쪽으로 완전히 몰아가지 않고, 얼마나 가까운지도 함께 보여주기 때문에 더 섬세하게 해석할 수 있습니다.",
+          cautionTitle: "주의점",
+          cautionText: "X가 나온 축은 틀린 결과가 아니라 양쪽 성향이 비슷하다는 뜻입니다. 상황에 따라 다르게 나타날 수 있어요."
+        },
+        balanceNote: function(axes) { return `
+
+※ ${axes} 축은 균형에 가까워서 X로 표시되었습니다. 실제 해석할 때는 양쪽 성향을 함께 참고해 주세요.`; },
+        copyHead: "나의 64성향 테스트 결과",
+        copyType: "유형",
+        copyName: "이름",
+        copyDetail: "세부 성향:",
+        copyAxis: "축별 결과:",
+        questions: null
+      },
+      ja: {
+        htmlLang: "ja",
+        title: "YOI 64性格テスト",
+        badge: "無料・お遊び・自己理解テスト",
+        desc: `24問に5段階で答えると、基本の16タイプと細かい傾向 A/O、H/C が出ます。
+どちらか迷う時は、真ん中か少し近い方を選んでください。`,
+        progressDone: "完了",
+        warning: "まだ答えていない質問があります。すべての質問を選んでください。",
+        submit: "結果を見る",
+        clear: "選択をリセット",
+        resultLabel: "あなたのタイプ",
+        copy: "結果をコピー",
+        copied: "コピー完了！",
+        reset: "もう一度やる",
+        copyFail: "コピーに失敗しました。結果の文章を直接選択してコピーしてください。",
+        creatorText: `@hoYOI_S2
+友だちと気軽に楽しむために作った無料の64性格テストです。
+結果は真剣に考えすぎず、『あ、これ私かも』くらいで楽しんでください。`,
+        creatorTag: "友だち共有用",
+        footer: "このテストは医学的・心理学的な診断ではなく、楽しく自己理解するためのものです。",
+        scale: ["左にかなり近い", "左に少し近い", "どちらも当てはまる", "右に少し近い", "右にかなり近い"],
+        middle: "どちらも当てはまる",
+        strengths: { clear: "かなり強め", mild: "やや強め", balanced: "バランス寄り" },
+        typeNames: {
+          ISTJ: "管理者", ISFJ: "守護者", INFJ: "助言者", INTJ: "戦略家",
+          ISTP: "職人", ISFP: "芸術家", INFP: "仲介者", INTP: "思索家",
+          ESTP: "行動派", ESFP: "ムードメーカー", ENFP: "活動家", ENTP: "発明家",
+          ESTJ: "統率者", ESFJ: "サポーター", ENFJ: "主人公", ENTJ: "指揮官"
+        },
+        baseSummaries: {
+          ISTJ: "現実的で責任感が強いタイプです。任されたことを安定してやり遂げ、信頼を積み重ねる力があります。",
+          ISFJ: "あたたかく細やかな守護者タイプです。周りの人の必要に気づき、静かに支える力があります。",
+          INFJ: "深い洞察と価値観を持つ助言者タイプです。人の心や可能性をじっくり見つめる力があります。",
+          INTJ: "大きな絵を描き、戦略を立てるタイプです。複雑な問題を整理し、長期目標へ進む力があります。",
+          ISTP: "状況を素早く読み取り、実際に動いて解決するタイプです。言葉より行動と実践感覚が強めです。",
+          ISFP: "感性が豊かで繊細な芸術家タイプです。自分だけの好みや美しさを静かに表現する力があります。",
+          INFP: "理想と本音を大切にする仲介者タイプです。内側の価値観や感情の流れを深く感じ取ります。",
+          INTP: "論理と探求を楽しむ思索家タイプです。当たり前のことにも問いを立て、仕組みを掘り下げる力があります。",
+          ESTP: "現場で強い行動派タイプです。素早い判断と勢いで空気を変える力があります。",
+          ESFP: "人とその瞬間を楽しむムードメーカータイプです。明るいエネルギーと生き生きした反応で周囲を盛り上げます。",
+          ENFP: "可能性とひらめきに動かされる活動家タイプです。新しいつながりや想像からエネルギーを得ます。",
+          ENTP: "アイデアと議論を楽しむ発明家タイプです。既存の枠を崩し、新しい視点を出す力があります。",
+          ESTJ: "目標と基準がはっきりしている統率者タイプです。物事を体系的に進め、結果を出す力があります。",
+          ESFJ: "関係と責任を大切にするサポータータイプです。人を気にかけ、場を安定させる力があります。",
+          ENFJ: "人にインスピレーションを与える主人公タイプです。関係の中に意味を見つけ、人をより良い方向へ導く力があります。",
+          ENTJ: "ビジョンと実行力が強い指揮官タイプです。目標を定め、人や資源を動かして成果を作ります。"
+        },
+        detailInfo: {
+          A: { name: "決断型", text: "確信が持てると素早く動くタイプです。実行力があり、決めた後に前へ進む力があります。" },
+          O: { name: "揺れ型", text: "考えが深く慎重なタイプです。いろいろな可能性を見て、より良い選択を探そうとします。" },
+          H: { name: "ハーモニー型", text: "あたたかく、人間関係の空気を読むのが得意です。人を安心させ、つなげる力があります。" },
+          C: { name: "クール型", text: "落ち着いていて安定感のあるタイプです。感情を大きく出すより、静かに場の中心を保ちます。" }
+        },
+        cards: {
+          strongTitle: "強み",
+          strongText: "どちらか一方に決めつけず、どれくらい近いかも見られるので、より細かく解釈できます。",
+          cautionTitle: "注意点",
+          cautionText: "Xが出た軸は失敗ではなく、両方の傾向が近いという意味です。状況によって変わることもあります。"
+        },
+        balanceNote: function(axes) { return `
+
+※ ${axes} はバランスに近いため、Xで表示されています。解釈する時は両方の傾向を参考にしてください。`; },
+        copyHead: "私の64性格テスト結果",
+        copyType: "タイプ",
+        copyName: "名前",
+        copyDetail: "細かい傾向:",
+        copyAxis: "軸別結果:",
+        questions: null
+      }
+    };
+
+    const questionDataKo = [
+      { axis: "E/I", section: "E / I : 에너지 방향", left: "E", right: "I", items: [
+        ["사람들과 오래 대화한 뒤 나는", "오히려 에너지가 찬다", "혼자 쉬어야 회복된다"],
+        ["새로운 사람들과 만날 때 나는", "먼저 말을 걸거나 분위기를 연다", "상대가 다가오면 천천히 열린다"],
+        ["생각을 정리할 때 나는", "말하면서 정리되는 편이다", "혼자 생각해야 정리되는 편이다"],
+        ["좋은 일이 생기면 나는", "누군가에게 바로 말하고 싶다", "혼자 충분히 느낀 뒤 말한다"]
+      ]},
+      { axis: "N/S", section: "N / S : 정보 인식 방식", left: "N", right: "S", items: [
+        ["무언가를 볼 때 나는", "의미, 가능성, 분위기를 먼저 본다", "실제 정보, 사실, 눈에 보이는 것을 먼저 본다"],
+        ["새로운 일을 시작할 때 더 끌리는 건", "아직 없지만 만들 수 있는 가능성", "이미 검증된 방법과 현실적인 계획"],
+        ["이야기를 만들거나 상상할 때 나는", "세계관, 상징, 감정선이 중요하다", "설정의 현실성, 디테일, 구체성이 중요하다"],
+        ["사람을 이해할 때 나는", "말 뒤에 숨은 마음이나 의도를 많이 본다", "실제 행동과 말한 내용을 기준으로 본다"]
+      ]},
+      { axis: "F/T", section: "F / T : 판단 기준", left: "F", right: "T", items: [
+        ["갈등 상황에서 나는", "사람의 감정이 얼마나 다쳤는지가 먼저 보인다", "누가 맞고 틀렸는지 구조가 먼저 보인다"],
+        ["친구가 고민을 말하면 나는", "먼저 공감하고 마음을 달래주고 싶다", "먼저 해결 방법을 같이 찾아주고 싶다"],
+        ["결정을 내릴 때 나는", "이 선택이 사람들에게 어떤 감정을 줄지 생각한다", "이 선택이 논리적으로 맞는지 먼저 따진다"],
+        ["누군가 실수했을 때 나는", "왜 그랬는지 사정부터 궁금하다", "무엇이 잘못됐는지부터 확인한다"]
+      ]},
+      { axis: "J/P", section: "J / P : 생활 방식", left: "J", right: "P", items: [
+        ["할 일이 생기면 나는", "계획을 세워두면 마음이 편하다", "상황에 따라 유연하게 하는 게 편하다"],
+        ["약속이나 마감은", "미리 준비해야 안정된다", "임박해야 집중이 잘 된다"],
+        ["여행을 간다면 나는", "큰 일정과 동선을 정해두고 싶다", "가서 끌리는 대로 움직이고 싶다"],
+        ["하루가 끝났을 때 더 뿌듯한 건", "계획한 일을 체크하고 끝낸 날", "예상 밖의 재미있는 일이 생긴 날"]
+      ]},
+      { axis: "A/O", section: "A / O : 결정 성향", left: "A", right: "O", items: [
+        ["결정을 내려야 할 때 나는", "어느 정도 확신이 들면 바로 정한다", "여러 가능성을 오래 생각한다"],
+        ["내가 한 선택에 대해 나는", "비교적 쉽게 믿고 간다", "나중에 후회할까 봐 자주 되짚는다"],
+        ["실수했을 때 나는", "빨리 수습하고 다음으로 넘어가려 한다", "왜 그랬는지 오래 생각하고 곱씹는다"],
+        ["중요한 일을 앞두면 나는", "일단 부딪히면 된다고 생각한다", "준비가 충분한지 계속 확인한다"]
+      ]},
+      { axis: "H/C", section: "H / C : 감정 표현과 분위기", left: "H", right: "C", items: [
+        ["사람들과 있을 때 나는", "분위기를 풀고 따뜻하게 만들고 싶다", "차분하게 관찰하고 필요한 말만 하는 편이다"],
+        ["누군가 힘들어 보이면 나는", "먼저 다가가서 괜찮냐고 묻고 싶다", "부담스럽지 않게 조용히 지켜본다"],
+        ["내 감정 표현은", "표정, 말투, 리액션에 잘 드러난다", "속으로는 느껴도 겉으로는 차분한 편이다"],
+        ["모임 안에서 나는", "사람들이 어색하지 않게 연결하는 역할을 한다", "분위기가 과열되지 않게 안정시키는 역할을 한다"]
+      ]}
+    ];
+
+    const questionDataJa = [
+      { axis: "E/I", section: "E / I：エネルギーの向き", left: "E", right: "I", items: [
+        ["人と長く話した後の私は", "むしろ元気になる", "一人で休まないと回復しない"],
+        ["初対面の人と会う時、私は", "自分から話しかけたり雰囲気を和らげる", "相手が来てくれたら少しずつ心を開く"],
+        ["考えを整理する時、私は", "話しながら整理する方だ", "一人で考えると整理しやすい"],
+        ["いいことがあった時、私は", "すぐ誰かに話したくなる", "一人で十分味わってから話す"]
+      ]},
+      { axis: "N/S", section: "N / S：情報の受け取り方", left: "N", right: "S", items: [
+        ["何かを見る時、私は", "意味・可能性・雰囲気を先に見る", "事実・情報・目に見えるものを先に見る"],
+        ["新しいことを始める時に惹かれるのは", "まだないけど作れそうな可能性", "すでに試された方法と現実的な計画"],
+        ["物語や想像をする時、私は", "世界観・象徴・感情の流れが大事", "設定の現実性・細部・具体性が大事"],
+        ["人を理解する時、私は", "言葉の裏にある気持ちや意図を見る", "実際の行動や言った内容を基準にする"]
+      ]},
+      { axis: "F/T", section: "F / T：判断の基準", left: "F", right: "T", items: [
+        ["対立が起きた時、私は", "人の気持ちがどれくらい傷ついたかが先に見える", "何が正しくて何が違うか構造が先に見える"],
+        ["友だちが悩みを話したら、私は", "まず共感して気持ちを楽にしてあげたい", "まず解決方法を一緒に探したい"],
+        ["何かを決める時、私は", "この選択が人にどんな感情を与えるか考える", "この選択が論理的に合っているか先に見る"],
+        ["誰かがミスした時、私は", "なぜそうなったのか事情が気になる", "何が間違っていたのか先に確認する"]
+      ]},
+      { axis: "J/P", section: "J / P：生活スタイル", left: "J", right: "P", items: [
+        ["やることができた時、私は", "計画を立てておくと安心する", "状況に合わせて柔軟にやる方が楽"],
+        ["約束や締め切りは", "早めに準備すると安心する", "直前の方が集中しやすい"],
+        ["旅行に行くなら、私は", "大まかな予定と動線を決めておきたい", "行ってから気分で動きたい"],
+        ["一日の終わりに満足するのは", "予定したことをチェックして終えた日", "予想外の面白いことが起きた日"]
+      ]},
+      { axis: "A/O", section: "A / O：決め方の傾向", left: "A", right: "O", items: [
+        ["決めなければいけない時、私は", "ある程度確信したらすぐ決める", "いろいろな可能性を長く考える"],
+        ["自分の選択について、私は", "比較的すぐ信じて進める", "後悔しないか何度も考え直す"],
+        ["ミスした時、私は", "早く立て直して次へ進もうとする", "なぜそうなったのか長く考える"],
+        ["大事なことの前、私は", "とりあえずやってみれば何とかなると思う", "準備が十分か何度も確認する"]
+      ]},
+      { axis: "H/C", section: "H / C：感情表現と雰囲気", left: "H", right: "C", items: [
+        ["人といる時、私は", "空気をやわらかく温かくしたい", "落ち着いて見守り、必要なことだけ話す方だ"],
+        ["誰かがつらそうに見えたら、私は", "先に声をかけて大丈夫か聞きたい", "負担にならないよう静かに見守る"],
+        ["私の感情表現は", "表情・声・リアクションに出やすい", "内心では感じても外では落ち着いている"],
+        ["集まりの中で、私は", "人が気まずくならないようにつなげる役", "空気が熱くなりすぎないよう安定させる役"]
+      ]}
+    ];
+
+    content.ko.questions = questionDataKo;
+    content.ja.questions = questionDataJa;
+
+    const scaleValues = [2, 1, 0, -1, -2];
+    let currentLang = "ko";
+    let lastResultData = null;
+
+    const form = document.getElementById("testForm");
+    const progressText = document.getElementById("progressText");
+    const progressPercent = document.getElementById("progressPercent");
+    const progressFill = document.getElementById("progressFill");
+    const warning = document.getElementById("warning");
+    const result = document.getElementById("result");
+
+    function t() { return content[currentLang]; }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function getSavedAnswers() {
+      const answers = [];
+      for (let i = 0; i < 24; i += 1) {
+        const checked = document.querySelector(`input[name="q${i}"]:checked`);
+        answers.push(checked ? checked.value : null);
+      }
+      return answers;
+    }
+
+    function restoreAnswers(answers) {
+      answers.forEach((value, index) => {
+        if (value === null) return;
+        const input = document.querySelector(`input[name="q${index}"][value="${value}"]`);
+        if (input) input.checked = true;
+      });
+    }
+
+    function intensityText(percent) {
+      if (percent >= 88) return t().strengths.clear;
+      if (percent >= 69) return t().strengths.mild;
+      return t().strengths.balanced;
+    }
+
+    function renderQuestions(savedAnswers) {
+      form.innerHTML = "";
+      let questionNumber = 0;
+
+      t().questions.forEach((section, sectionIndex) => {
+        const title = document.createElement("div");
+        title.className = "section-title";
+        title.textContent = section.section;
+        form.appendChild(title);
+
+        section.items.forEach((item, itemIndex) => {
+          questionNumber += 1;
+          const qIndex = sectionIndex * 4 + itemIndex;
+          const q = document.createElement("div");
+          q.className = "question";
+
+          const optionsHtml = scaleValues.map((value, optionIndex) => {
+            const desc = value > 0 ? item[1] : value < 0 ? item[2] : t().middle;
+            return `
+              <label class="scale-choice">
+                <input type="radio" name="q${qIndex}" value="${value}" />
+                <div class="scale-box">
+                  <div class="scale-label">${escapeHtml(t().scale[optionIndex])}</div>
+                  <div class="scale-desc">${escapeHtml(desc)}</div>
+                </div>
+              </label>
+            `;
+          }).join("");
+
+          q.innerHTML = `
+            <div class="q-title">${questionNumber}. ${escapeHtml(item[0])}</div>
+            <div class="choice-scale">${optionsHtml}</div>
+          `;
+          form.appendChild(q);
+        });
+      });
+
+      const buttonArea = document.createElement("div");
+      buttonArea.className = "button-area";
+      buttonArea.innerHTML = `
+        <button type="button" class="primary" id="submitBtn">${escapeHtml(t().submit)}</button>
+        <button type="button" class="secondary" id="clearBtn">${escapeHtml(t().clear)}</button>
+      `;
+      form.appendChild(buttonArea);
+
+      if (savedAnswers) restoreAnswers(savedAnswers);
+
+      document.getElementById("submitBtn").addEventListener("click", () => {
+        const answers = getAnswers();
+        if (!answers) {
+          warning.style.display = "block";
+          warning.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+        lastResultData = calculateResult(answers);
+        renderResult(lastResultData);
+      });
+
+      document.getElementById("clearBtn").addEventListener("click", resetTest);
+      updateProgress();
+    }
+
+    function updateStaticText() {
+      document.documentElement.lang = t().htmlLang;
+      document.title = t().title;
+      document.getElementById("badgeText").textContent = t().badge;
+      document.getElementById("mainTitle").textContent = t().title;
+      document.getElementById("mainDesc").textContent = t().desc;
+      document.getElementById("warning").textContent = t().warning;
+      document.getElementById("resultLabel").textContent = t().resultLabel;
+      document.getElementById("copyBtn").textContent = t().copy;
+      document.getElementById("resetBtn").textContent = t().reset;
+      document.getElementById("creatorText").textContent = t().creatorText;
+      document.getElementById("creatorTagText").textContent = t().creatorTag;
+      document.getElementById("footerText").textContent = t().footer;
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
+      });
+    }
+
+    function updateProgress() {
+      const checked = document.querySelectorAll("input[type='radio']:checked").length;
+      const percent = Math.round((checked / 24) * 100);
+      progressText.textContent = `${checked} / 24 ${t().progressDone}`;
+      progressPercent.textContent = `${percent}%`;
+      progressFill.style.width = `${percent}%`;
+      if (checked === 24) warning.style.display = "none";
+    }
+
+    function getAnswers() {
+      const answers = [];
+      for (let i = 0; i < 24; i += 1) {
+        const checked = document.querySelector(`input[name="q${i}"]:checked`);
+        if (!checked) return null;
+        answers.push(Number(checked.value));
+      }
+      return answers;
+    }
+
+    function calculateResult(answers) {
+      const letters = [];
+      const displayLetters = [];
+      const scores = [];
+
+      t().questions.forEach((group, groupIndex) => {
+        const start = groupIndex * 4;
+        const groupAnswers = answers.slice(start, start + 4);
+        const raw = groupAnswers.reduce((sum, value) => sum + value, 0);
+        const selected = raw >= 0 ? group.left : group.right;
+        const display = raw === 0 ? "X" : selected;
+        const percent = Math.round(50 + (Math.abs(raw) / 8) * 50);
+
+        letters.push(selected);
+        displayLetters.push(display);
+        scores.push({
+          axis: group.axis,
+          left: group.left,
+          right: group.right,
+          raw,
+          selected,
+          display,
+          percent,
+          strength: intensityText(percent)
+        });
+      });
+
+      const baseType = letters.slice(0, 4).join("");
+      const baseDisplayType = displayLetters.slice(0, 4).join("");
+      const detailType = letters.slice(4, 6).join("");
+      const detailDisplayType = displayLetters.slice(4, 6).join("");
+
+      return { baseType, baseDisplayType, detailType, detailDisplayType, fullType: `${baseDisplayType}-${detailDisplayType}`, scores };
+    }
+
+    function getBalanceNote(data) {
+      const balanced = data.scores.filter(score => score.display === "X");
+      if (balanced.length === 0) return "";
+      return t().balanceNote(balanced.map(score => score.axis).join(", "));
+    }
+
+    function renderResult(data) {
+      const resultType = document.getElementById("resultType");
+      const resultName = document.getElementById("resultName");
+      const resultSummary = document.getElementById("resultSummary");
+      const resultCards = document.getElementById("resultCards");
+      const scoreList = document.getElementById("scoreList");
+      const copyText = document.getElementById("copyText");
+
+      const baseName = t().typeNames[data.baseType] || (currentLang === "ja" ? "バランス型" : "균형형");
+      const firstDetail = t().detailInfo[data.detailType[0]];
+      const secondDetail = t().detailInfo[data.detailType[1]];
+      const balanceNote = getBalanceNote(data);
+      const mainSummary = t().baseSummaries[data.baseType] || (currentLang === "ja" ? "いくつかの傾向がバランスよく混ざったタイプです。" : "여러 성향이 균형 있게 섞인 타입입니다.");
+
+      resultType.textContent = data.fullType;
+      resultName.textContent = baseName;
+      resultSummary.textContent = mainSummary + balanceNote;
+
+      resultCards.innerHTML = `
+        <div class="mini-card"><h3>${escapeHtml(data.detailDisplayType[0])} · ${escapeHtml(firstDetail.name)}</h3><p>${escapeHtml(firstDetail.text)}</p></div>
+        <div class="mini-card"><h3>${escapeHtml(data.detailDisplayType[1])} · ${escapeHtml(secondDetail.name)}</h3><p>${escapeHtml(secondDetail.text)}</p></div>
+        <div class="mini-card"><h3>${escapeHtml(t().cards.strongTitle)}</h3><p>${escapeHtml(t().cards.strongText)}</p></div>
+        <div class="mini-card"><h3>${escapeHtml(t().cards.cautionTitle)}</h3><p>${escapeHtml(t().cards.cautionText)}</p></div>
+      `;
+
+      scoreList.innerHTML = data.scores.map(score => {
+        const center = 50;
+        const width = (Math.abs(score.raw) / 8) * 50;
+        const left = score.raw >= 0 ? center - width : center;
+        const label = score.display === "X"
+          ? `${score.axis} → X · ${score.strength}`
+          : `${score.axis} → ${score.selected} ${score.percent}% · ${score.strength}`;
+
+        return `
+          <div class="score-row">
+            <div class="score-head">
+              <span>${escapeHtml(score.left)}</span>
+              <span>${escapeHtml(label)}</span>
+              <span>${escapeHtml(score.right)}</span>
+            </div>
+            <div class="score-bar">
+              <div class="score-midline"></div>
+              <div class="score-fill" style="left: ${left}%; width: ${width}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const NL = String.fromCharCode(10);
+      const axisLines = data.scores.map(function(score) {
+        if (score.display === "X") return score.axis + ": X · " + t().strengths.balanced;
+        return score.axis + ": " + score.selected + " " + score.percent + "% · " + score.strength;
+      }).join(NL);
+
+      copyText.textContent = [
+        t().copyHead,
+        "",
+        t().copyType + ": " + data.fullType,
+        t().copyName + ": " + baseName,
+        "",
+        mainSummary + balanceNote,
+        "",
+        t().copyDetail,
+        data.detailDisplayType[0] + " · " + firstDetail.name,
+        firstDetail.text,
+        "",
+        data.detailDisplayType[1] + " · " + secondDetail.name,
+        secondDetail.text,
+        "",
+        t().copyAxis,
+        axisLines
+      ].join(NL);
+
+      result.style.display = "block";
+      result.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function resetTest() {
+      document.querySelectorAll("input[type='radio']").forEach(input => { input.checked = false; });
+      result.style.display = "none";
+      warning.style.display = "none";
+      lastResultData = null;
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setLanguage(lang) {
+      const savedAnswers = getSavedAnswers();
+      currentLang = lang;
+      updateStaticText();
+      renderQuestions(savedAnswers);
+      if (lastResultData) renderResult(lastResultData);
+    }
+
+    document.addEventListener("change", updateProgress);
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", resetTest);
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const text = document.getElementById("copyText").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("copyBtn").textContent = t().copied;
+        setTimeout(() => { document.getElementById("copyBtn").textContent = t().copy; }, 1400);
+      } catch (error) {
+        alert(t().copyFail);
+      }
+    });
+
+    updateStaticText();
+    renderQuestions();
+  </script>
+</body>
+</html>
